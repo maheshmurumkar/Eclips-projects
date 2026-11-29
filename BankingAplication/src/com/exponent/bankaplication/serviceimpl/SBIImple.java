@@ -1,8 +1,10 @@
 package com.exponent.bankaplication.serviceimpl;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 import com.exponent.bankaplication.service.RBI;
+import com.exponent.bankaplication.validation.FileOperation;
 import com.exponent.bankaplication.validation.Validation;
 import com.exponent.bankingaplication.model.Account;
 
@@ -28,6 +30,12 @@ boolean accreated = false;
 		System.out.println("This is Your Acc No");		
 		ac.setAccNo(Validation.accNum());
 		System.out.println("Your acc num is: "+ac.getAccNo());
+try {
+	FileOperation.saveAcoountDetails(ac);
+} catch (IOException e) {
+	// TODO Auto-generated catch block
+	e.printStackTrace();
+}
 		accreated = true;
 	}
 

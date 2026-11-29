@@ -1,9 +1,11 @@
 package com.exponent.bankaplication.controller;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 import com.exponent.bankaplication.service.RBI;
 import com.exponent.bankaplication.serviceimpl.SBIImple;
+import com.exponent.bankaplication.validation.FileOperation;
 
 public class AdminController {
 
@@ -17,14 +19,18 @@ public class AdminController {
 		while(flag) {
 		System.out.println("--------------------------");
 		System.out.println("__________________________");
-		System.out.println("|1| Create Acoount       |");
-		System.out.println("|2| Show Acc Details     |");
-		System.out.println("|3| Show Acc Balance     |");
-		System.out.println("|4| Withdrow Money       |");
-		System.out.println("|5| Deposit Money        |");
-	    System.out.println("|6| Update Acc Details   |");
-	    System.out.println("|7| Exit                 |");
-	    System.out.println("|_|______________________|");
+		System.out.println("|1 | Create Acoount       |");
+		System.out.println("|2 | Show Acc Details     |");
+		System.out.println("|3 | Show Acc Balance     |");
+		System.out.println("|4 | Withdrow Money       |");
+		System.out.println("|5 | Deposit Money        |");
+	    System.out.println("|6 | Update Acc Details   |");
+	    System.out.println("|7 | Print All Account    |");
+		System.out.println("|8 | Show File Info       |");
+		System.out.println("|9 | Create Backup        |");
+		System.out.println("|10| Delete File          |");
+	    System.out.println("|11| Exit                 |");
+	    System.out.println("|__|______________________|");
 	    System.out.println(" Please Enter your Choice ");
 	    int ch =sc.nextInt();
 	    
@@ -48,6 +54,28 @@ public class AdminController {
 	    	rbi.updateAccountDetails();
 	    	break;
 	    case 7:
+	    	try {
+				FileOperation.getAllAccount();
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+	    	break;
+	    case 8:
+	    	FileOperation.fileInformation();
+	    	break;
+	    case 9:
+	    	try {
+				FileOperation.backupFile();
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+	    	break;
+	    case 10:
+	    	FileOperation.deleteFile();
+	    	break;
+	    case 11:
 	    	flag=false;
 	    	break;
 	    default:
