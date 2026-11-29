@@ -1,9 +1,11 @@
 package com.parkingsystem.serviceImpl;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 import com.parkingsystem.model.Vehicle;
 import com.parkingsystem.service.Parking;
+import com.parkingsystem.validation.FileOperation;
 
 public class Parkinglot implements Parking {
 	Scanner sc = new Scanner(System.in);
@@ -28,6 +30,12 @@ public class Parkinglot implements Parking {
 		count++;
 		System.out.println("Vehicle added Successfully");
 		vehicleadded=true;
+		try {
+			FileOperation.addVehicleDetails(vehicle);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 
 	@Override

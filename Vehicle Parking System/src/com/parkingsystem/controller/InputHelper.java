@@ -1,8 +1,10 @@
 package com.parkingsystem.controller;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 import com.parkingsystem.serviceImpl.Parkinglot;
+import com.parkingsystem.validation.FileOperation;
 
 public class InputHelper {
 
@@ -17,7 +19,11 @@ public class InputHelper {
 			System.out.println("|2| Display Vehicle      |");
 			System.out.println("|3| Search vehicle by No.|");
 			System.out.println("|4| Count Vehicle by Type|");
-			System.out.println("|5| Exit                 |");
+		    System.out.println("|5| Show All Vehicle     |");
+			System.out.println("|6| Show File Info       |");
+			System.out.println("|7| Create Backup        |");
+			System.out.println("|9| Delete File          |");
+			System.out.println("|9| Exit                 |");
 		    System.out.println("|_|______________________|");
 		    System.out.println(" Please Enter your Choice ");
 		
@@ -36,6 +42,28 @@ public class InputHelper {
 		    	pl.countVehicle();
 		    	break;
 		    case 5:
+		    	try {
+					FileOperation.getAllVehicleDetails();
+				} catch (IOException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+		    	break;
+		    case 6:
+		    	FileOperation.fileinformation();
+		    	break;
+		    case 7:
+		    	try {
+					FileOperation.backupfile();
+				} catch (IOException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+		    	break;
+		    case 8:
+		    	FileOperation.deleteFile();
+		    	break;
+		    case 9:
 		    	flag=false;
 		    	break;
 		    default:
