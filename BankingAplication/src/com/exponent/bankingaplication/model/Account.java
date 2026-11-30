@@ -3,7 +3,7 @@ package com.exponent.bankingaplication.model;
 public class Account {
 	private long accNo;
 	private String name;
-	private long adharCardNo;
+	private String adharCardNo;
 	private String panCardNo;
 	private long contact;
 	private String emailId;
@@ -21,10 +21,10 @@ public class Account {
 	public void setName(String name) {
 		this.name = name;
 	}
-	public long getAdharCardNo() {
+	public String getAdharCardNo() {
 		return adharCardNo;
 	}
-	public void setAdharCardNo(long adharCardNo) {
+	public void setAdharCardNo(String adharCardNo) {
 		this.adharCardNo = adharCardNo;
 	}
 	public String getPanCardNo() {

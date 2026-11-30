@@ -6,6 +6,7 @@ import java.util.Scanner;
 import com.parkingsystem.model.Vehicle;
 import com.parkingsystem.service.Parking;
 import com.parkingsystem.validation.FileOperation;
+import com.parkingsystem.validation.Validation;
 
 public class Parkinglot implements Parking {
 	Scanner sc = new Scanner(System.in);
@@ -21,11 +22,11 @@ public class Parkinglot implements Parking {
 		}
 			Vehicle vehicle = new Vehicle();
 		System.out.println("Enter Vehicle Number: ");
-		vehicle.setVehicleNumber(sc.next());
+		vehicle.setVehicleNumber(Validation.vnumvalidator());
 		System.out.println("Enter Owner Name: ");
-		vehicle.setOwnerName(sc.next());
+		vehicle.setOwnerName(Validation.vnamevalidator());
 		System.out.println("Enter Vehicle Type: ");
-		vehicle.setVehicleType(sc.next());
+		vehicle.setVehicleType(Validation.vtypevalidator());
 		arrayOfVehicle[count]=vehicle;
 		count++;
 		System.out.println("Vehicle added Successfully");
@@ -67,7 +68,7 @@ public class Parkinglot implements Parking {
 		String type = sc.next();
 		int vehicletype=0;
 		for (Vehicle vehicle : arrayOfVehicle) {
-		if(vehicle != null && vehicle.getVehicleType().equals(type))
+		if(vehicle != null && vehicle.getVehicleType().equalsIgnoreCase(type))
 		{
 		 vehicletype++;	}
 		}
