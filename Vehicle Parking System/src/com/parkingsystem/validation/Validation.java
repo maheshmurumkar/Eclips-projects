@@ -21,7 +21,8 @@ public class Validation {
 	public static String vnamevalidator(){
 		while(true) {
 		String Vname = sc.next();
-		if (Vname.matches("[A-Za-z]+")) {
+		sc.nextLine();
+		if (Vname.matches("^[A-Za-z ]+$")) {
 			return Vname;
 		}
 		System.out.println("Invalid vehicle Owner name");
