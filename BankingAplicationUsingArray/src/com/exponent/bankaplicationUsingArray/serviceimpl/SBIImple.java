@@ -155,15 +155,15 @@ public class SBIImple implements RBI {
 					System.out.println("Enter Amount you want to withdrow in your account");
 					double withdrow = sc.nextDouble();
 					sc.nextLine();
-					if (withdrow > 500) {
+					if (withdrow > 0 && withdrow<=ac.getAccBalance()) {
 						double updatedbalance = ac.getAccBalance() - withdrow;
 						System.out.println("You have succefully withdrow : " + withdrow + " rs from your account");
 						System.out.println("Your remaining balance is : " + updatedbalance + " rs");
 						ac.setAccBalance(updatedbalance);
-						acfound = true;
+						
 					}else {
-					System.out.println("You shoud Withdrow amount greater than 500");}
-				}
+					System.out.println("You shoud Withdrow amount greater than and less than your account balance");}
+				}acfound = true;
 			}
 			if (!acfound) {
 				System.out.println("Invalid account number");
@@ -184,16 +184,17 @@ public class SBIImple implements RBI {
 				if (ac != null && enteredaccno == ac.getAccNo()) {
 					System.out.println("Enter Amount you want to Deposit in your account");
 					double deposit = sc.nextDouble();
-					if (deposit > 500) {
+					if (deposit > 0) {
 						double updatedbalance = ac.getAccBalance() + deposit;
 						System.out.println("You have succefully Deposited : " + deposit + " rs into your account");
 						System.out.println("Your balance is : " + updatedbalance + " rs");
 						ac.setAccBalance(updatedbalance);
-						acfound = true;
+						
 					}else {
-					System.out.println("You shoud Deposit amount greater than 500");}
-				}
-				
+					System.out.println("You shoud Deposit amount greater than 0");
+					}
+				}acfound = true;
+			
 			}if (!acfound) {
 				System.out.println("Invalid account number");
 			}
