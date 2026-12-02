@@ -53,18 +53,43 @@ public class SBIImple implements RBI {
 		if (accreated) {
 			System.out.println("Enter Your Acc No");
 			double enteredaccno = sc.nextDouble();
+			sc.nextLine();
 			boolean acfound = false;
 			for (Account ac : arrayOfAc) {
 				if (ac != null && enteredaccno == ac.getAccNo()) {
 					System.out.println(ac);
 					acfound = true;
+					
+					boolean flag=true;
+					while(flag) {
+					System.out.println("Do You want to see other acc details");
+					System.out.println("__________________________");
+					System.out.println("|1| YES                  |");
+					System.out.println("|2| BACK TO MAIN         |");
+					System.out.println("|_|______________________|");
+					System.out.println(" Please Enter your Choice ");
+					int ch = sc.nextInt();
+					sc.nextLine();
+					switch (ch) {
+					case 1:
+						System.out.println("Enter Your Acc No");
+						 enteredaccno = sc.nextDouble();
+						 acfound = false;
+						for (Account acc : arrayOfAc) {
+							if (acc != null && enteredaccno == acc.getAccNo()) {
+								System.out.println(acc);}
+								acfound = true;}
+						break;
+						case 2:
+							flag=false;
+						break;
+							}		
 				}
 			}
-			if (!acfound) {
+			}if (!acfound) {
 				System.out.println("Invalid account number");
 			}
 		}
-
 		else {
 			System.out.println("You need to create account first");
 			createAccount();
@@ -76,11 +101,38 @@ public class SBIImple implements RBI {
 		if (accreated) {
 			System.out.println("Enter Your Acc No");
 			double enteredaccno = sc.nextDouble();
+			sc.nextLine();
 			boolean acfound = false;
 			for (Account ac : arrayOfAc) {
 				if (ac != null && enteredaccno == ac.getAccNo()) {
 					System.out.println(ac.getAccBalance());
 					acfound = true;
+					
+					boolean flag=true;
+					while(flag) {
+					System.out.println("Do You want to see other acc Balance");
+					System.out.println("__________________________");
+					System.out.println("|1| YES                  |");
+					System.out.println("|2| BACK TO MAIN         |");
+					System.out.println("|_|______________________|");
+					System.out.println(" Please Enter your Choice ");
+					int ch = sc.nextInt();
+					sc.nextLine();
+					switch (ch) {
+					case 1:
+						System.out.println("Enter Your Acc No");
+						 enteredaccno = sc.nextDouble();
+						 acfound = false;
+						for (Account acc : arrayOfAc) {
+							if (acc != null && enteredaccno == acc.getAccNo()) {
+								System.out.println(acc.getAccBalance());}
+								acfound = true;}
+						break;
+						case 2:
+							flag = false;
+						break;
+					}
+					}	
 				}
 			}
 			if (!acfound) {
