@@ -3,6 +3,11 @@ package com.exponent.bankaplicationUsingArray.controller;
 import java.io.IOException;
 import java.util.Scanner;
 
+import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidAcOpeningBalance;
+import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidAdhar;
+import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidContNum;
+import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidEmail;
+import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidPanNum;
 import com.exponent.bankaplicationUsingArray.service.RBI;
 import com.exponent.bankaplicationUsingArray.serviceimpl.SBIImple;
 import com.exponent.bankaplicationUsingArray.validation.FileOperation;
@@ -36,7 +41,19 @@ public class AdminController {
 	    
 	    switch(ch) {
 	    case 1:
-	    	rbi.createAccount();
+	    	try {
+				rbi.createAccount();
+			} catch (InvalidAcOpeningBalance e1) {
+				System.out.println(e1.getMessage());
+			} catch (InvalidContNum e) {
+				System.out.println(e.getMessage());
+			} catch (InvalidAdhar e) {
+				System.out.println(e.getMessage());
+			} catch (InvalidPanNum e) {
+				System.out.println(e.getMessage());
+			} catch (InvalidEmail e) {
+				System.out.println(e.getMessage());
+			}
 	    	break;
 	    case 2:
 	    	rbi.showAccountDetails();
@@ -51,13 +68,18 @@ public class AdminController {
 	    	rbi.depositMoney();
 	    	break;
 	    case 6:
-	    	rbi.updateAccountDetails();
+	    	try {
+				rbi.updateAccountDetails();
+			} catch (InvalidContNum e1) {
+				System.out.println(e1.getMessage());
+			} catch (InvalidEmail e) {
+				System.out.println(e.getMessage());
+			}
 	    	break;
 	    case 7:
 	    	try {
 				FileOperation.getAllAccount();
 			} catch (IOException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 	    	break;
@@ -68,7 +90,6 @@ public class AdminController {
 	    	try {
 				FileOperation.backupFile();
 			} catch (IOException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 	    	break;

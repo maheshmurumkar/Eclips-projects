@@ -3,6 +3,11 @@ package com.exponent.bankaplicationUsingArray.serviceimpl;
 import java.io.IOException;
 import java.util.Scanner;
 
+import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidAcOpeningBalance;
+import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidAdhar;
+import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidContNum;
+import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidEmail;
+import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidPanNum;
 import com.exponent.bankaplicationUsingArray.service.RBI;
 import com.exponent.bankaplicationUsingArray.validation.FileOperation;
 import com.exponent.bankaplicationUsingArray.validation.Validation;
@@ -16,7 +21,7 @@ public class SBIImple implements RBI {
 	boolean accreated = false;
 
 	@Override
-	public void createAccount() {
+	public void createAccount() throws InvalidAcOpeningBalance, InvalidContNum, InvalidAdhar, InvalidPanNum, InvalidEmail  {
 		System.out.println("Enter the no of Accounts you want to add: ");
 		int count = sc.nextInt();
 		sc.nextLine();
@@ -49,8 +54,8 @@ public class SBIImple implements RBI {
 	}
 
 	@Override
-	public void showAccountDetails() {
-		if (accreated) {
+	public void showAccountDetails()  {
+		
 			System.out.println("Enter Your Acc No");
 			double enteredaccno = sc.nextDouble();
 			sc.nextLine();
@@ -89,16 +94,16 @@ public class SBIImple implements RBI {
 			}if (!acfound) {
 				System.out.println("Invalid account number");
 			}
-		}
+		
 		else {
 			System.out.println("You need to create account first");
-			createAccount();
+			
 		}
 	}
 
 	@Override
-	public void showAcoountBalance() {
-		if (accreated) {
+	public void showAcoountBalance()  {
+		
 			System.out.println("Enter Your Acc No");
 			double enteredaccno = sc.nextDouble();
 			sc.nextLine();
@@ -138,15 +143,15 @@ public class SBIImple implements RBI {
 			if (!acfound) {
 				System.out.println("Invalid account number");
 			}
-		} else {
+		else {
 			System.out.println("You need to create account first");
-			createAccount();
+			
 		}
 	}
 
 	@Override
 	public void withdrowMoney() {
-		if (accreated) {
+		
 			System.out.println("Enter Your Acc No");
 			double enteredaccno = sc.nextDouble();
 			boolean acfound = false;
@@ -168,15 +173,15 @@ public class SBIImple implements RBI {
 			if (!acfound) {
 				System.out.println("Invalid account number");
 			}
-		} else {
+		 else {
 			System.out.println("You need to create account first");
-			createAccount();
+			
 		}
 	}
 
 	@Override
 	public void depositMoney() {
-		if (accreated) {
+	
 			System.out.println("Enter Your Acc No");
 			double enteredaccno = sc.nextDouble();
 			boolean acfound = false;
@@ -198,15 +203,15 @@ public class SBIImple implements RBI {
 			}if (!acfound) {
 				System.out.println("Invalid account number");
 			}
-		} else {
+		 else {
 			System.out.println("You need to create account first");
-			createAccount();
+		
 		}
 	}
 
 	@Override
-	public void updateAccountDetails() {
-		if (accreated) {
+	public void updateAccountDetails() throws InvalidContNum, InvalidEmail {
+	
 			System.out.println("Enter Your Acc No");
 			double enteredaccno = sc.nextDouble();
 			boolean acfound = false;
@@ -228,7 +233,7 @@ public class SBIImple implements RBI {
 						break;
 					case 2:
 						System.out.println("Enter new Email Id");
-						ac.setEmailId(sc.next());
+						ac.setEmailId(Validation.email());
 						System.out.println("Email Id updated succesfully");
 						break;
 					case 3:
@@ -244,9 +249,9 @@ public class SBIImple implements RBI {
 				System.out.println("Invalid account number");
 			}
 
-		} else {
+		else {
 			System.out.println("You need to create account first");
-			createAccount();
+			
 		}
 	}
 }
