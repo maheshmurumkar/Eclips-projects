@@ -2,10 +2,6 @@ package com.parkingsystem.controller;
 
 import java.io.IOException;
 import java.util.Scanner;
-
-import com.parkingsystem.exceptionhandling.InvalidVEHOwnName;
-import com.parkingsystem.exceptionhandling.InvalidVehNum;
-import com.parkingsystem.exceptionhandling.InvalidVehType;
 import com.parkingsystem.serviceImpl.Parkinglot;
 import com.parkingsystem.validation.FileOperation;
 
@@ -33,15 +29,7 @@ public class InputHelper {
 		    int ch = sc.nextInt();
 		    switch(ch) {
 		    case 1:
-		    	try {
 					pl.addVehicle();
-				} catch (InvalidVehNum e1) {
-					System.out.println(e1.getMessage());
-				} catch (InvalidVEHOwnName e) {
-					System.out.println(e.getMessage());
-				} catch (InvalidVehType e) {
-					System.out.println(e.getMessage());
-				}
 		    	break;
 		    case 2:
 		    	pl.displayVehicle();

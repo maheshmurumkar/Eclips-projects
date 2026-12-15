@@ -18,18 +18,39 @@ public class Parkinglot implements Parking {
 	
 	private boolean vehicleadded = false;
 	@Override
-	public void addVehicle() throws InvalidVehNum, InvalidVEHOwnName, InvalidVehType {
+	public void addVehicle(){
 		if(count==5) {
 			System.out.println("parking is full can't add more");
 			return;
 		}
 			Vehicle vehicle = new Vehicle();
+		while(true) {
 		System.out.println("Enter Vehicle Number: ");
-		vehicle.setVehicleNumber(Validation.vnumvalidator());
+		try {
+			vehicle.setVehicleNumber(Validation.vnumvalidator());
+			break;
+		} catch (InvalidVehNum e) {
+			System.out.println(e.getMessage());
+		}
+			}
+		while(true) {
 		System.out.println("Enter Owner Name: ");
-		vehicle.setOwnerName(Validation.vnamevalidator());
+		try {
+			vehicle.setOwnerName(Validation.vnamevalidator());
+			break;
+		} catch (InvalidVEHOwnName e) {
+			System.out.println(e.getMessage());
+		}
+		}
+		while(true) {
 		System.out.println("Enter Vehicle Type: ");
-		vehicle.setVehicleType(Validation.vtypevalidator());
+		try {
+			vehicle.setVehicleType(Validation.vtypevalidator());
+			break;
+		} catch (InvalidVehType e) {
+			System.out.println(e.getMessage());
+		}
+		}
 		arrayOfVehicle[count]=vehicle;
 		count++;
 		System.out.println("Vehicle added Successfully");
