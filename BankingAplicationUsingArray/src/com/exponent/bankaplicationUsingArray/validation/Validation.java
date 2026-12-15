@@ -51,7 +51,7 @@ public class Validation {
 	}
 	
 	public static String pannum() throws InvalidPanNum {
-		while(true) {
+		
 		String pannum=sc.nextLine();
 		if(pannum.matches("[A-Z]{5}[0-9]{4}[A-Z]{1}")) {
 			return pannum;
@@ -59,7 +59,7 @@ public class Validation {
 		throw new InvalidPanNum("Please enter correct Pan number");
 	}
 		}
-	}
+	
 		
 		public static String email() throws InvalidEmail {
 			while(true) {

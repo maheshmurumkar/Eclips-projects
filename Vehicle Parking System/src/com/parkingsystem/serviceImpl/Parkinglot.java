@@ -3,6 +3,9 @@ package com.parkingsystem.serviceImpl;
 import java.io.IOException;
 import java.util.Scanner;
 
+import com.parkingsystem.exceptionhandling.InvalidVEHOwnName;
+import com.parkingsystem.exceptionhandling.InvalidVehNum;
+import com.parkingsystem.exceptionhandling.InvalidVehType;
 import com.parkingsystem.model.Vehicle;
 import com.parkingsystem.service.Parking;
 import com.parkingsystem.validation.FileOperation;
@@ -15,7 +18,7 @@ public class Parkinglot implements Parking {
 	
 	private boolean vehicleadded = false;
 	@Override
-	public void addVehicle() {
+	public void addVehicle() throws InvalidVehNum, InvalidVEHOwnName, InvalidVehType {
 		if(count==5) {
 			System.out.println("parking is full can't add more");
 			return;

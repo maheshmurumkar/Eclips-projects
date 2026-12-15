@@ -21,7 +21,7 @@ public class SBIImple implements RBI {
 	boolean accreated = false;
 
 	@Override
-	public void createAccount() throws InvalidAcOpeningBalance, InvalidContNum, InvalidAdhar, InvalidPanNum, InvalidEmail  {
+	public void createAccount() {
 		System.out.println("Enter the no of Accounts you want to add: ");
 		int count = sc.nextInt();
 		sc.nextLine();
@@ -29,16 +29,51 @@ public class SBIImple implements RBI {
 			Account ac = new Account();
 			System.out.println("Enter Your Name");
 			ac.setName(sc.nextLine());
+			while(true) {
 			System.out.println("Enter Your Adhar Card No");
-			ac.setAdharCardNo(Validation.adharNum());
-			System.out.println("Enter Your Pan Card No");
-			ac.setPanCardNo(Validation.pannum());
+			try {
+				ac.setAdharCardNo(Validation.adharNum());
+				break;
+			} catch (InvalidAdhar e) {
+				System.out.println(e.getMessage());
+			}
+			}
+			while(true) {
+				System.out.println("Enter Your Pan Card No");
+				try {
+					ac.setPanCardNo(Validation.pannum());
+					break;
+				} catch (InvalidPanNum e1) {
+					System.out.println(e1.getMessage());
+				}
+				}
+			while(true) {
 			System.out.println("Enter Your Contact No");
-			ac.setContact(Validation.contNum());
+			try {
+				ac.setContact(Validation.contNum());
+				break;
+			} catch (InvalidContNum e) {
+				System.out.println(e.getMessage());
+			}
+			}
+			while(true) {
 			System.out.println("Enter Your Email Id");
-			ac.setEmailId(Validation.email());
+			try {
+				ac.setEmailId(Validation.email());
+				break;
+			} catch (InvalidEmail e) {
+				System.out.println(e.getMessage());
+			}
+			}
+			while(true) {
 			System.out.println("Enter Your Account opening Balance");
-			ac.setAccBalance(Validation.accBal());
+			try {
+				ac.setAccBalance(Validation.accBal());
+				break;
+			} catch (InvalidAcOpeningBalance e) {
+				System.out.println(e.getMessage());
+			}
+			}
 			System.out.println("This is Your Acc No");
 			ac.setAccNo(Validation.accNum());
 			System.out.println("Your acc num is: " + ac.getAccNo());
@@ -210,7 +245,7 @@ public class SBIImple implements RBI {
 	}
 
 	@Override
-	public void updateAccountDetails() throws InvalidContNum, InvalidEmail {
+	public void updateAccountDetails(){
 	
 			System.out.println("Enter Your Acc No");
 			double enteredaccno = sc.nextDouble();
@@ -232,13 +267,27 @@ public class SBIImple implements RBI {
 						System.out.println("Name updated succesfully");
 						break;
 					case 2:
+						while(true) {
 						System.out.println("Enter new Email Id");
-						ac.setEmailId(Validation.email());
+						try {
+							ac.setEmailId(Validation.email());
+							break;
+						} catch (InvalidEmail e) {
+							System.out.println(e.getMessage());
+						}
+						}
 						System.out.println("Email Id updated succesfully");
 						break;
 					case 3:
+						while(true) {
 						System.out.println("Enter new Contact No");
-						ac.setContact(Validation.contNum());
+						try {
+							ac.setContact(Validation.contNum());
+							break;
+						} catch (InvalidContNum e) {
+							System.out.println(e.getMessage());
+						}
+						}
 						System.out.println("Contact no updated succesfully");
 						break;
 

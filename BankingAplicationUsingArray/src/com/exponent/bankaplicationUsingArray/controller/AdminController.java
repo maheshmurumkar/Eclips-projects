@@ -41,19 +41,7 @@ public class AdminController {
 	    
 	    switch(ch) {
 	    case 1:
-	    	try {
 				rbi.createAccount();
-			} catch (InvalidAcOpeningBalance e1) {
-				System.out.println(e1.getMessage());
-			} catch (InvalidContNum e) {
-				System.out.println(e.getMessage());
-			} catch (InvalidAdhar e) {
-				System.out.println(e.getMessage());
-			} catch (InvalidPanNum e) {
-				System.out.println(e.getMessage());
-			} catch (InvalidEmail e) {
-				System.out.println(e.getMessage());
-			}
 	    	break;
 	    case 2:
 	    	rbi.showAccountDetails();
@@ -68,13 +56,7 @@ public class AdminController {
 	    	rbi.depositMoney();
 	    	break;
 	    case 6:
-	    	try {
 				rbi.updateAccountDetails();
-			} catch (InvalidContNum e1) {
-				System.out.println(e1.getMessage());
-			} catch (InvalidEmail e) {
-				System.out.println(e.getMessage());
-			}
 	    	break;
 	    case 7:
 	    	try {

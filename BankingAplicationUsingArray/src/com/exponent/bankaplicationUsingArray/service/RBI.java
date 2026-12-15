@@ -8,12 +8,11 @@ import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidPanNum;
 
 public interface RBI {
 
-	void createAccount() throws InvalidAcOpeningBalance, InvalidContNum, InvalidAdhar, InvalidPanNum, InvalidEmail ;
+	void createAccount();
 	void showAccountDetails() ;
 	void showAcoountBalance();
 	void withdrowMoney();
 	void depositMoney();
-	void updateAccountDetails() throws InvalidContNum, InvalidEmail;
-	
+	void updateAccountDetails();	
 }
 
