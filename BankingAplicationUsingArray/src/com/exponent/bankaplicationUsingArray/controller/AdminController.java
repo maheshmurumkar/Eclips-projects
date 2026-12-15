@@ -2,12 +2,6 @@ package com.exponent.bankaplicationUsingArray.controller;
 
 import java.io.IOException;
 import java.util.Scanner;
-
-import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidAcOpeningBalance;
-import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidAdhar;
-import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidContNum;
-import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidEmail;
-import com.exponent.bankaplicationUsingArray.ExcepHandling.InvalidPanNum;
 import com.exponent.bankaplicationUsingArray.service.RBI;
 import com.exponent.bankaplicationUsingArray.serviceimpl.SBIImple;
 import com.exponent.bankaplicationUsingArray.validation.FileOperation;
